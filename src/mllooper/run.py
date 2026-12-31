@@ -136,7 +136,7 @@ def git_clone_module(module_git_url: str) -> tuple[TemporaryDirectory[str], str]
     else:
         repo = git.Repo.clone_from(url=url, to_path=clone_path.name, depth=1)
         ref = repo.head.ref.name
-        commit = repo.head.commit.hexsha
+        commit = repo.head.commit.hexsha if repo.head.is_valid() else "no commit"
 
     logger.info(
         f"Cloned {name} from {url} at revision {ref} ({commit}){'' if alias_name == name else ' as ' + alias_name}"
